@@ -1,0 +1,28 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KepalaKu 3D</title>
+<style>
+:root{--bg:#17324a;--panel:#21435f;--ink:#f3f7f9;--mut:#b4c8d6;--act:#ffc94a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:calc(16px + env(safe-area-inset-top)) 16px 24px}
+h1{margin:0;font-size:28px}p{color:var(--mut);margin:6px 0 14px}
+#view{height:52vh;background:var(--panel);border-radius:24px 24px 6px 6px;touch-action:none;overflow:hidden}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+label{border:2px dashed var(--mut);border-radius:8px;padding:12px;text-align:center}
+label.ok{border-style:solid;border-color:var(--act)}
+input{display:none}
+button{width:100%;padding:14px;margin-top:8px;border:0;border-radius:8px;background:var(--act);color:#17324a;font-weight:700;font-size:16px}
+button:disabled{opacity:.4}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head><body>
+<h1>KepalaKu 3D</h1><p>Pilih foto wajah lurus. Foto ¾ membuat bentuk lebih akurat.</p>
+<div id="view"></div>
+<div class="slots">
+<label id="l-front">Depan (wajib)<input type="file" accept="image/*" id="front"></label>
+<label id="l-left">¾ kiri<input type="file" accept="image/*" id="left"></label>
+<label id="l-right">¾ kanan<input type="file" accept="image/*" id="right"></label>
+<label id="l-back">Belakang (warna rambut)<input type="file" accept="image/*" id="back"></label>
+</div>
+<button id="make" disabled>Buat kepala 3D</button>
+<button id="save" disabled>Simpan GLB</button>
+<p id="status" role="status"></p>
+<script type="module" src="app.js"></script></body></html>
